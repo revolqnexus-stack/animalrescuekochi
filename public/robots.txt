@@ -1,0 +1,13 @@
+# Animal Rescue Kochi - Robots.txt
+
+User-agent: *
+Allow: /
+
+# Important pages for search engines
+Allow: /adopt
+Allow: /rescue-stories
+Allow: /about
+Allow: /donate
+
+# Sitemap location
+Sitemap: https://animalrescuekochi.org/sitemap.xml

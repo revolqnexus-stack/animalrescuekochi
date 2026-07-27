@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+/* Animal Rescue Kochi Design System */
+:root {
+  /* Brand Colors */
+  --milk: #FFF9F1;
+  --cocoa: #342823;
+  --coral: #F46F65;
+  --strawberry: #FF9BAD;
+  --butter: #FFD76A;
+  --sky: #A9DDF2;
+  --grass: #82B889;
+  --biscuit: #E9C490;
+  --rescue: #C94B45;
+  
+  /* Spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2.5rem;
+  --spacing-xl: 4rem;
+  --spacing-2xl: 6rem;
+  
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+}
+
+@theme inline {
+  --color-milk: var(--milk);
+  --color-cocoa: var(--cocoa);
+  --color-coral: var(--coral);
+  --color-strawberry: var(--strawberry);
+  --color-butter: var(--butter);
+  --color-sky: var(--sky);
+  --color-grass: var(--grass);
+  --color-biscuit: var(--biscuit);
+  --color-rescue: var(--rescue);
+  
+  --font-display: var(--font-bricolage);
+  --font-body: var(--font-manrope);
+  --font-handwritten: var(--font-patrick);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background: var(--milk);
+  color: var(--cocoa);
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--cocoa);
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+h3 {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+p {
+  line-height: 1.7;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--milk);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--biscuit);
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--coral);
+}
+
+/* Selection */
+::selection {
+  background: var(--butter);
+  color: var(--cocoa);
+}
+
+/* Focus Styles */
+*:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 2px;
+}
+
+/* Paper Texture Overlay */
+.paper-texture {
+  position: relative;
+}
+
+.paper-texture::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' /%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Utility Classes */
+.soft-shadow {
+  box-shadow: 0 4px 20px rgba(52, 40, 35, 0.08);
+}
+
+.sticker-shadow {
+  box-shadow: 0 2px 8px rgba(52, 40, 35, 0.12);
+}
+
+.card-shadow {
+  box-shadow: 0 8px 32px rgba(52, 40, 35, 0.1);
+}
+
+.handwritten {
+  font-family: var(--font-patrick), cursive;
+  font-size: 0.9em;
+  color: var(--coral);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--coral), var(--strawberry));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
